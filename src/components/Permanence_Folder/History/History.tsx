@@ -8,14 +8,25 @@ import { Download } from "@deemlol/next-icons";
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
 
-const History = () => {
+interface HistoryPropsType {
+  enablePoste: boolean;
+}
+
+const History = ({ enablePoste }: HistoryPropsType) => {
   const [listHistoryCards, setListHistoryCards] = useState<ObjectType[]>([]);
   const [displayFilter, setDisplayFilter] = useState<boolean>(false);
 
   useEffect(() => {
+    const token = localStorage.getItem("access_item");
     async function fetchHistory() {
       const response = await axios.get(
-        "http://localhost:8083/api/alert/getAllAlerts"
+        `${process.env.NEXT_PUBLIC_URL_GATEWAY}/api/alert/getAllAlerts`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "true",
+          },
+        }
       );
       if (response.status === 200) {
         setListHistoryCards(response.data);
@@ -23,8 +34,6 @@ const History = () => {
     }
     fetchHistory();
   }, []);
-
-  console.log(listHistoryCards);
 
   async function downloadExcelFile() {
     const workbook = new ExcelJS.Workbook();
@@ -57,7 +66,11 @@ const History = () => {
         <div className="w-max h-max text-black text-[2rem]">
           <p>Historique:</p>
         </div>
-        <div className="w-max h-max text-[1rem] px-[25px] py-[5px] rounded-4xl border-none bg-[blue] text-white cursor-pointer">
+        <div
+          className={`${
+            enablePoste ? "block" : "hidden"
+          } w-max h-max text-[1rem] px-[25px] py-[5px] rounded-4xl border-none bg-[blue] text-white cursor-pointer`}
+        >
           <p>Poste 1</p>
         </div>
         <div className="w-max h-max flex flex-row gap-[20px] items-center">

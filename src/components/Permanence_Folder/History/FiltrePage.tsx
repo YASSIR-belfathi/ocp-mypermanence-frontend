@@ -40,7 +40,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>
@@ -51,7 +51,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
         </div>
         <div className="w-full h-max flex flex-col gap-[3px]">
           <div className="w-full h-full text-black text-[1.2rem] font-medium">
-            <p>Engin</p>
+            <p>Position</p>
           </div>
           <div className="w-full h-max flex flex-row gap-[5px] items-center">
             <div className="w-full h-max bg-white flex flex-row items-center border-none rounded-lg px-2 py-[2px]">
@@ -61,7 +61,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>
@@ -72,7 +72,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
         </div>
         <div className="w-full h-max flex flex-col gap-[3px]">
           <div className="w-full h-full text-black text-[1.2rem] font-medium">
-            <p>Engin</p>
+            <p>Poste</p>
           </div>
           <div className="w-full h-max flex flex-row gap-[5px] items-center">
             <div className="w-full h-max bg-white flex flex-row items-center border-none rounded-lg px-2 py-[2px]">
@@ -82,7 +82,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>
@@ -93,7 +93,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
         </div>
         <div className="w-full h-max flex flex-col gap-[3px]">
           <div className="w-full h-full text-black text-[1.2rem] font-medium">
-            <p>Engin</p>
+            <p>Nom du Panne</p>
           </div>
           <div className="w-full h-max flex flex-row gap-[5px] items-center">
             <div className="w-full h-max bg-white flex flex-row items-center border-none rounded-lg px-2 py-[2px]">
@@ -103,7 +103,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>
@@ -114,7 +114,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
         </div>
         <div className="w-full h-max flex flex-col gap-[3px]">
           <div className="w-full h-full text-black text-[1.2rem] font-medium">
-            <p>Engin</p>
+            <p>date d&apos;arret</p>
           </div>
           <div className="w-full h-max flex flex-row gap-[5px] items-center">
             <div className="w-full h-max bg-white flex flex-row items-center border-none rounded-lg px-2 py-[2px]">
@@ -124,7 +124,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>
@@ -135,7 +135,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
         </div>
         <div className="w-full h-max flex flex-col gap-[3px]">
           <div className="w-full h-full text-black text-[1.2rem] font-medium">
-            <p>Engin</p>
+            <p>Système</p>
           </div>
           <div className="w-full h-max flex flex-row gap-[5px] items-center">
             <div className="w-full h-max bg-white flex flex-row items-center border-none rounded-lg px-2 py-[2px]">
@@ -145,7 +145,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>
@@ -156,7 +156,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
         </div>
         <div className="w-full h-max flex flex-col gap-[3px]">
           <div className="w-full h-full text-black text-[1.2rem] font-medium">
-            <p>Engin</p>
+            <p>Type</p>
           </div>
           <div className="w-full h-max flex flex-row gap-[5px] items-center">
             <div className="w-full h-max bg-white flex flex-row items-center border-none rounded-lg px-2 py-[2px]">
@@ -166,7 +166,7 @@ const FiltrePage = ({ DisplayFilter, setDisplayFilter }: FilterPropsType) => {
                 readOnly
                 className="w-full h-[40px] text-black placeholder:text-black/50 bg-white rounded-lg border-none outline-none"
               />
-              <div className="w-max h-max text-black">
+              <div className="w-max h-max text-black hover:text-blue-500 cursor-pointer">
                 <IoIosArrowDown size={20} />
               </div>
             </div>

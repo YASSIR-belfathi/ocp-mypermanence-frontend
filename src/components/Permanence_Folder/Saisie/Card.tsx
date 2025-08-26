@@ -35,16 +35,6 @@ const Card = ({
     toggle4: false,
     toggle5: false,
     toggle6: false,
-    toggle7: false,
-    toggle8: false,
-    toggle9: false,
-    toggle10: false,
-    toggle11: false,
-    toggle12: false,
-    toggle13: false,
-    toggle14: false,
-    toggle15: false,
-    toggle16: false,
   });
 
   const [selected, setSelected] = useState<boolean>(false);
@@ -103,7 +93,17 @@ const Card = ({
     };
   });
 
-  console.log(InfoCard);
+  function handleToggle(key: string, value: boolean) {
+    setListToggle({
+      toggle1: false,
+      toggle2: false,
+      toggle3: false,
+      toggle4: false,
+      toggle5: false,
+      toggle6: false,
+      [key]: value,
+    });
+  }
 
   return (
     <div className="grid grid-cols-[auto_repeat(16,_1fr)] w-max h-max">
@@ -130,12 +130,12 @@ const Card = ({
         />
         <IoIosArrowDown
           size={20}
-          className="text-black"
+          className="text-black cursor-pointer hover:text-white"
           onClick={() => {
             if (listToggle.toggle1) {
-              setListToggle({ ...listToggle, toggle1: false });
+              handleToggle("toggle1", false);
             } else {
-              setListToggle({ ...listToggle, toggle1: true });
+              handleToggle("toggle1", true);
             }
           }}
         />
@@ -158,12 +158,12 @@ const Card = ({
         />
         <IoIosArrowDown
           size={20}
-          className="text-black"
+          className="text-black cursor-pointer hover:text-white"
           onClick={() => {
             if (listToggle.toggle2) {
-              setListToggle({ ...listToggle, toggle2: false });
+              handleToggle("toggle2", false);
             } else {
-              setListToggle({ ...listToggle, toggle2: true });
+              handleToggle("toggle2", true);
             }
           }}
         />
@@ -184,12 +184,12 @@ const Card = ({
         />
         <IoIosArrowDown
           size={20}
-          className="text-black"
+          className="text-black cursor-pointer hover:text-white"
           onClick={() => {
             if (listToggle.toggle3) {
-              setListToggle({ ...listToggle, toggle3: false });
+              handleToggle("toggle3", false);
             } else {
-              setListToggle({ ...listToggle, toggle3: true });
+              handleToggle("toggle3", true);
             }
           }}
         />
@@ -231,19 +231,19 @@ const Card = ({
         />
         <IoIosArrowDown
           size={20}
-          className="text-black"
+          className="text-black cursor-pointer hover:text-white"
           onClick={() => {
-            if (listToggle.toggle5) {
-              setListToggle({ ...listToggle, toggle5: false });
+            if (listToggle.toggle4) {
+              handleToggle("toggle4", false);
             } else {
-              setListToggle({ ...listToggle, toggle5: true });
+              handleToggle("toggle4", true);
             }
           }}
         />
         <ChoiceList
           list_of_choices={NomPannes}
           setListData={setInfoCard}
-          toggle={listToggle.toggle5}
+          toggle={listToggle.toggle4}
           name_field="nom_panne"
           id={id}
         />
@@ -279,19 +279,19 @@ const Card = ({
         />
         <IoIosArrowDown
           size={20}
-          className="text-black"
+          className="text-black cursor-pointer hover:text-white"
           onClick={() => {
-            if (listToggle.toggle8) {
-              setListToggle({ ...listToggle, toggle8: false });
+            if (listToggle.toggle5) {
+              handleToggle("toggle5", false);
             } else {
-              setListToggle({ ...listToggle, toggle8: true });
+              handleToggle("toggle5", true);
             }
           }}
         />
         <ChoiceList
           list_of_choices={system}
           setListData={setInfoCard}
-          toggle={listToggle.toggle8}
+          toggle={listToggle.toggle5}
           name_field="systeme"
           id={id}
         />
@@ -305,19 +305,19 @@ const Card = ({
         />
         <IoIosArrowDown
           size={20}
-          className="text-black"
+          className="text-black cursor-pointer hover:text-white"
           onClick={() => {
-            if (listToggle.toggle9) {
-              setListToggle({ ...listToggle, toggle9: false });
+            if (listToggle.toggle6) {
+              handleToggle("toggle6", false);
             } else {
-              setListToggle({ ...listToggle, toggle9: true });
+              handleToggle("toggle6", true);
             }
           }}
         />
         <ChoiceList
           list_of_choices={TypePanne}
           setListData={setInfoCard}
-          toggle={listToggle.toggle9}
+          toggle={listToggle.toggle6}
           name_field="type"
           id={id}
         />
@@ -330,29 +330,6 @@ const Card = ({
           value={
             InfoCard.filter((card) => card[0].id_card === id)[0][1].duree_arret
           }
-        />
-        <IoIosArrowDown
-          size={20}
-          className="text-black"
-          onClick={() => {
-            if (listToggle.toggle10) {
-              setListToggle({ ...listToggle, toggle10: false });
-            } else {
-              setListToggle({ ...listToggle, toggle10: true });
-            }
-          }}
-        />
-        <ChoiceList
-          list_of_choices={[
-            {
-              key: Date.now(),
-              value: "bonjour",
-            },
-          ]}
-          setListData={setInfoCard}
-          toggle={listToggle.toggle10}
-          name_field="duree_arret"
-          id={id}
         />
       </div>
       <div className="w-[250px] px-4 py-2 h-max bg-transparent text-white col-span-1 border-b-[1px] border-r-[1px] border-black">
@@ -415,7 +392,7 @@ const Card = ({
       <div className="relative items-center flex flex-row justify-between w-[250px] px-4 py-2 h-full bg-transparent text-white col-span-1 border-b-[1px] border-r-[1px] border-black">
         <input
           type="text"
-          className="w-full h-max text-black border-none outline-none"
+          className="w-full h-max text-black border-none outline-none caret-transparent"
           readOnly
           value={
             InfoCard.filter((card) => card[0].id_card === id)[0][1].date_sortie
@@ -425,7 +402,7 @@ const Card = ({
       <div className="relative items-center flex flex-row justify-between w-[250px] px-4 py-2 h-full bg-transparent text-white col-span-1 border-b-[1px] border-r-[1px] border-black">
         <input
           type="text"
-          className="w-full h-max text-black border-none outline-none"
+          className="w-full h-max text-black border-none outline-none caret-transparent"
           readOnly
           value={
             InfoCard.filter((card) => card[0].id_card === id)[0][1].heure_sortie
@@ -435,21 +412,12 @@ const Card = ({
       <div className="relative items-center flex flex-row justify-between w-[250px] px-4 py-2 h-full bg-transparent text-white col-span-1 border-b-[1px] border-r-[1px] border-black">
         <input
           type="text"
-          className="w-full h-max text-black border-none outline-none"
+          className="w-full h-max text-black border-none outline-none caret-transparent"
+          readOnly
           value={
             InfoCard.filter((card) => card[0].id_card === id)[0][1]
               .retour_sortie
           }
-          onChange={(e) => {
-            const value = e.currentTarget.value;
-            setInfoCard((prev) =>
-              prev.map((card) =>
-                id === card[0].id_card
-                  ? [card[0], { ...card[1], retour_sortie: value }]
-                  : card
-              )
-            );
-          }}
         />
       </div>
     </div>

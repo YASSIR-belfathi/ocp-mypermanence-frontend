@@ -7,22 +7,23 @@ import { ObjectType } from "@/constants/CardType";
 
 interface TableType {
   listInProgressCards: CardInfoDB[];
-  setListInProgressCards: React.Dispatch<React.SetStateAction<CardInfoDB[]>>;
   displayAlert: TypeDisplay;
   setDisplayAlert: React.Dispatch<React.SetStateAction<TypeDisplay>>;
+  setDisplayAlertRetourSortie: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 interface TypeDisplay {
   value: boolean;
   dataCard: ObjectType;
   index: string;
+  retourSortie: string;
 }
 
 const TableEncours = ({
   listInProgressCards,
-  setListInProgressCards,
   displayAlert,
   setDisplayAlert,
+  setDisplayAlertRetourSortie,
 }: TableType) => {
   return (
     <div className="w-max h-max">
@@ -83,6 +84,7 @@ const TableEncours = ({
             InProgressInfo={card_info}
             displayAlert={displayAlert}
             setDisplayAlert={setDisplayAlert}
+            setDisplayAlertRetourSortie={setDisplayAlertRetourSortie}
           />
         );
       })}

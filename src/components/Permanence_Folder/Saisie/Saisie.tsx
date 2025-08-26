@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Save } from "@deemlol/next-icons";
 import { Calendar, Trash2 } from "@deemlol/next-icons";
-import AlertIcon from "@/assets/Permanence_Folder/image.png";
+import AlertIcon from "../../../../public/assets/Permanence_Folder/image.png";
 import Table from "./Table";
 import Image from "next/image";
 import { ObjectType } from "@/constants/CardType";
@@ -27,6 +27,9 @@ interface SaisiePropsType {
   page: string;
   setPage: React.Dispatch<React.SetStateAction<string>>;
   online: boolean;
+  sendData: () => void;
+  sendRealtimeListCards: () => void;
+  sendEnginInfo: () => void;
 }
 
 type TypeInfo = [IDCard, ObjectType];
@@ -39,6 +42,9 @@ const Saisie = ({
   page,
   setPage,
   online,
+  sendData,
+  sendRealtimeListCards,
+  sendEnginInfo,
 }: SaisiePropsType) => {
   const [date, setDate] = useState(new Date());
 
@@ -54,6 +60,8 @@ const Saisie = ({
   const [selectAll, setSelectAll] = useState<boolean>(false);
   const [SelectedCards, setSelectedCards] = useState<number[]>([]);
   const [counter, setCounter] = useState<number>(0);
+
+  const [displayEmptyCards, setDisplayEmptyCards] = useState<boolean>(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -118,15 +126,40 @@ const Saisie = ({
     getCard();
   }, [online]);
 
+  useEffect(() => {
+    if (ListCards.length === 0) {
+      setAllSaved(false);
+    }
+  }, [ListCards]);
+
   async function saveAllCards() {
-    let listCardsSave = ListCards.filter((card) => !card[1].statut);
-    console.log(listCardsSave);
+    let listCardsSave = ListCards.filter((card) => {
+      if (
+        !card[1].statut &&
+        card[1].engin.trim() &&
+        card[1].demandeur.trim() &&
+        card[1].poste.trim() &&
+        card[1].nom_panne.trim() &&
+        card[1].type.trim() &&
+        card[1].systeme.trim()
+      ) {
+        return true;
+      }
+      setDisplayEmptyCards(true);
+      return false;
+    });
     let listCardsInfoSave = listCardsSave.map((card) => card[1]);
+    const token = localStorage.getItem("access_item");
     if (online) {
       if (listCardsSave.length > 0) {
         const response = await axios.post(
-          "http://localhost:8083/api/alert/createAlerts",
-          listCardsInfoSave
+          `${process.env.NEXT_PUBLIC_URL_GATEWAY}/api/alert/createAlerts`,
+          listCardsInfoSave,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
         );
         if (response.status === 200) {
           setListCards((prev) =>
@@ -138,6 +171,9 @@ const Saisie = ({
           listCardsInfoSave = [];
           setAllSaved(false);
           await deleteAllCardsIndexDB();
+          sendData();
+          sendRealtimeListCards();
+          sendEnginInfo();
         }
       }
     } else {
@@ -204,9 +240,6 @@ const Saisie = ({
         className={`z-1 ${
           displayAlertDelete ? "block" : "hidden"
         } absolute top-[0%] left-[0%] w-full h-full bg-black/50 flex flex-row justify-center items-center`}
-        onClick={() => {
-          setDisplayAlert(false);
-        }}
       >
         <div className="w-[500px] h-maw flex flex-col gap-[20px] px-4 py-2 rounded-xl bg-[#D9D9D9]">
           <div className="w-full h-max flex flex-row justify-center gap-[10px] items-center">
@@ -252,6 +285,31 @@ const Saisie = ({
                 Annuler
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+      <div
+        className={`z-1 ${
+          displayEmptyCards ? "block" : "hidden"
+        } absolute top-[0%] left-[0%] w-full h-full bg-black/50 flex flex-row justify-center items-center`}
+        onClick={() => {
+          setDisplayEmptyCards(false);
+        }}
+      >
+        <div className="w-[500px] h-maw flex flex-col gap-[20px] px-4 py-2 rounded-xl bg-[#D9D9D9]">
+          <div className="w-full h-max flex flex-row justify-center gap-[10px] items-center">
+            <Image
+              src={AlertIcon}
+              className="w-[40px] h-[40px]"
+              alt="en-cours"
+            />
+            <p className="w-max h-max text-red-500 text-[1.2rem]">Attention</p>
+          </div>
+          <div className="w-full h-max text-black font-medium text-[1rem] text-center">
+            <p className="w-full h-max">
+              Attention, il y a des alertes qui ne sont pas complètes, essayez
+              de les remplir avant de les enregistrer.
+            </p>
           </div>
         </div>
       </div>

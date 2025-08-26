@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
-import DashboardIcon from "@/assets/Permanence_Folder/dashboard (1).png";
-import InProgressIcon from "@/assets/Permanence_Folder/work-in-progress.png";
-import History from "@/assets/Permanence_Folder/history.png";
-import LogoutIcon from "@/assets/Permanence_Folder/on-off-button.png";
-import MenuIcon from "@/assets/Permanence_Folder/menu.png";
-import Link from "next/link";
+import DashboardIcon from "../../../../public/assets/Permanence_Folder/dashboard (1).png";
+import InProgressIcon from "../../../../public/assets/Permanence_Folder/work-in-progress.png";
+import History from "../../../../public/assets/Permanence_Folder/history.png";
+import LogoutIcon from "../../../../public/assets/Permanence_Folder/on-off-button.png";
+import MenuIcon from "../../../../public/assets/Permanence_Folder/menu.png";
 import { redirect } from "next/navigation";
 
 interface MenuType {
@@ -85,6 +84,7 @@ const Menu = ({
               className="cursor-pointer flex flex-row gap-[10px] w-max h-max px-4 py-1 rounded-2xl items-center bg-[#00CC4B]"
               onClick={() => {
                 if (!allSaved) {
+                  sessionStorage.removeItem("choice");
                   localStorage.removeItem("access_item");
                   redirect("/");
                 } else {
@@ -155,15 +155,25 @@ const Menu = ({
             </div>
           </div>
           <div className="w-full h-max px-4 flex flex-col items-center gap-[20px]">
-            <Link href={"/"}>
-              <div className="cursor-pointer flex flex-row w-max h-max px-4 py-2 rounded-2xl items-center bg-[#00CC4B]">
-                <Image
-                  src={LogoutIcon}
-                  alt="en-cours"
-                  className="w-[15px] h-[15px]"
-                />
-              </div>
-            </Link>
+            <div
+              className="cursor-pointer flex flex-row w-max h-max px-4 py-2 rounded-2xl items-center bg-[#00CC4B]"
+              onClick={() => {
+                if (!allSaved) {
+                  sessionStorage.removeItem("choice");
+                  localStorage.removeItem("access_item");
+                  redirect("/");
+                } else {
+                  setPage("quitter");
+                  setDisplayAlertDelete(true);
+                }
+              }}
+            >
+              <Image
+                src={LogoutIcon}
+                alt="en-cours"
+                className="w-[15px] h-[15px]"
+              />
+            </div>
             <div
               className="w-max h-max cursor-pointer"
               onClick={() => {

@@ -10,6 +10,16 @@ import React, { useEffect, useState } from "react";
 const Content = () => {
   const [typeUser, setTypeUser] = useState<string>("");
   const [reactElement, setReactElement] = useState<React.JSX.Element>();
+  const [choice, setChoice] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const choiceValue = sessionStorage.getItem("choice");
+      setChoice(choiceValue);
+    } catch {
+      setChoice(null);
+    }
+  }, []);
 
   useEffect(() => {
     async function fetchTypeUser() {
@@ -25,11 +35,15 @@ const Content = () => {
           }
         }
       }
-      const response = await axios.get("http://localhost:8082/getInfo", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_URL_GATEWAY}/getInfo`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "true",
+          },
+        }
+      );
       if (response.status === 200) {
         setTypeUser(response.data.role["api-microservices-test"].roles[0]);
       }
@@ -39,9 +53,17 @@ const Content = () => {
     if (typeUser === "permanencier") {
       setReactElement(<Permanence />);
     } else if (typeUser === "admin") {
-      setReactElement(<Analyse />);
+      if (choice !== null && choice !== undefined) {
+        if (choice === "permanence") {
+          setReactElement(<Permanence />);
+        } else if (choice === "analyse") {
+          setReactElement(<Analyse />);
+        }
+      } else if (!choice) {
+        setReactElement(<Analyse />);
+      }
     }
-  }, [typeUser]);
+  }, [typeUser, choice]);
   return <>{reactElement}</>;
 };
 
