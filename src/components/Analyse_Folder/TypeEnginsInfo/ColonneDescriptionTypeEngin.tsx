@@ -10,7 +10,7 @@ const ColonneDescriptionTypeEngin = () => {
         <p className="w-full h-max text-center">C32</p>
       </div>
       <div className="col-span-1 w-full h-full border-r-[1px] border-b-[1px] border-black px-4 py-2">
-        <p className="w-full h-max text-center">12</p>
+        <p className="w-full h-max text-center">8</p>
       </div>
     </div>
   );

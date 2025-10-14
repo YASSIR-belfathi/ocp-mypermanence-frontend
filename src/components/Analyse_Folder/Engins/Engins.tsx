@@ -30,35 +30,35 @@ const Engins = ({ setContenEnginInfo, setTypeEngin }: EnginsPropsType) => {
         <EnginCard
           name="Niveleuse"
           image={NiveleuseIcon}
-          numberEngin={12}
+          numberEngin={1}
           setContentEnginInfo={setContenEnginInfo}
           setTypeEngin={setTypeEngin}
         />
         <EnginCard
           name="D11"
           image={BullDozer11Icon}
-          numberEngin={12}
+          numberEngin={8}
           setContentEnginInfo={setContenEnginInfo}
           setTypeEngin={setTypeEngin}
         />
         <EnginCard
           name="D9"
           image={BullDozer9Icon}
-          numberEngin={12}
+          numberEngin={7}
           setContentEnginInfo={setContenEnginInfo}
           setTypeEngin={setTypeEngin}
         />
         <EnginCard
           name="Sondeuse"
           image={SondeuseIcon}
-          numberEngin={12}
+          numberEngin={3}
           setContentEnginInfo={setContenEnginInfo}
           setTypeEngin={setTypeEngin}
         />
         <EnginCard
           name="Chargeuse"
           image={ChargeuseIcon}
-          numberEngin={12}
+          numberEngin={1}
           setContentEnginInfo={setContenEnginInfo}
           setTypeEngin={setTypeEngin}
         />

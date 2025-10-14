@@ -27,7 +27,7 @@ const PieChartConfig = () => {
     plugins: {
       title: {
         display: true,
-        text: "partitionnement des nombres d'arrêts selon le type d'engin",
+        text: "partitionnement des nombres des heures d'arrêts selon le type d'engin",
       },
       legend: {
         display: true,

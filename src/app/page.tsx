@@ -83,8 +83,11 @@ export default function Home() {
       <div className="absolute w-full h-full top-0 left-0 flex flex-col justify-start items-center p-[75px]">
         <div className="w-full h-max flex flex-col justify-center items-center mb-7 gap-[20px]">
           <Image src={LogoOcp} alt="en-cours" className="w-[300px] h-[100px]" />
-          <div className="w-full h-max flex flex-row justify-center items-center">
+          <div className="w-full h-max flex flex-col gap-[20px] justify-center items-center">
             <p className="w-max h-max text-[2em] text-white">Bienvenue!</p>
+            <p className="w-max h-max flex flex-row gap-3.5 text-white text-[2em]">
+              Dans <span className="font-bold italic">My Permanence</span>
+            </p>
           </div>
         </div>
         <div className="w-full h-max flex flex-col items-center my-[35px] gap-[40px]">
